@@ -155,10 +155,11 @@ class Logos:
             from gi.repository import Gtk, GdkPixbuf
         except (ImportError, ValueError) as error:
             raise ValueError('Icon lookup requires python-gobject and gtk3.') from error
-        self.theme = Gtk.IconTheme.get_default()
-        if self.theme is None:
-            self.theme = Gtk.IconTheme.new()
-            self.theme.set_custom_theme('hicolor')
+        self.themes = []
+        for theme_name in ('hicolor', 'Adwaita'):
+            theme = Gtk.IconTheme.new()
+            theme.set_custom_theme(theme_name)
+            self.themes.append(theme)
         self.pixbuf = GdkPixbuf.Pixbuf
 
     def resolve(self, name):
@@ -167,11 +168,13 @@ class Logos:
         if name.startswith('/'):
             path = Path(name)
             return path if path.is_file() else None
-        info = self.theme.lookup_icon(name, 128, 0)
-        if info and info.get_filename():
-            path = Path(info.get_filename())
-            if path.is_file():
-                return path
+        for theme in self.themes:
+            info = theme.lookup_icon(name, 128, 0)
+            if info and info.get_filename():
+                path = Path(info.get_filename())
+                s = str(path)
+                if path.is_file() and not any(tok in s for tok in ('Umbra', 'Vellum', 'Cyber-Glitch', 'nyx-third-party-')):
+                    return path
         for root in [DATA, *[Path(p) for p in os.environ.get(
                 'XDG_DATA_DIRS', '/usr/local/share:/usr/share').split(':') if p]]:
             for suffix in ['', '.svg', '.png', '.xpm']:

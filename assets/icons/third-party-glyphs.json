@@ -137,5 +137,141 @@
       "front": "M62 33q29-6 32 23-16-14-30 1-13 9-21-3-9-15 5-23-4 13 14 2zM90 67q-9 28-35 17 20-6 14-25-1-16 13-18 18 0 17 17-10-10-9 9zM48 87Q23 71 44 49q-4 21 15 25 15 7 9 19-8 16-23 7 14-3 3-13z",
       "detail": ""
     }
+  },
+  "folio": {
+    "desktop_ids": [
+      "folio.desktop"
+    ],
+    "glyph": {
+      "light": "#86baff",
+      "mid": "#4b8ef5",
+      "back": "M30 46a8 8 0 0 1 8-8h17a6 6 0 0 1 4.2 1.8L64 44h26a8 8 0 0 1 8 8v4H30z",
+      "front": "M30 58a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v28a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z",
+      "detail": "M54 72h20"
+    }
+  },
+  "omarchy-browser": {
+    "desktop_ids": [
+      "omarchy-browser.desktop"
+    ],
+    "glyph": {
+      "light": "#86baff",
+      "mid": "#4b8ef5",
+      "back": "M64 26a38 38 0 1 0 0 76 38 38 0 0 0 0-76",
+      "front": "M64 34a30 30 0 1 0 0 60 30 30 0 0 0 0-60zM64 34c-11 8-17 19-17 30s6 22 17 30c11-8 17-19 17-30s-6-22-17-30z",
+      "detail": "M35 64h58M64 35v58"
+    }
+  },
+  "omarchy-terminal": {
+    "desktop_ids": [
+      "omarchy-terminal.desktop"
+    ],
+    "glyph": {
+      "light": "#7ee2ee",
+      "mid": "#35afc9",
+      "back": "M30 34h68a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10z",
+      "front": "M28 46h72v38a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z",
+      "detail": "M42 58l12 10-12 10M61 78h22"
+    }
+  },
+  "tern": {
+    "desktop_ids": [
+      "so.stencil.tern.desktop",
+      "so.stencil.tern.open.desktop",
+      "so.stencil.tern.url.desktop"
+    ],
+    "glyph": {
+      "light": "#79e6ad",
+      "mid": "#3cc57f",
+      "back": "M68 34h26a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H68a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z",
+      "front": "M34 34h24a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6zM68 70h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H68a6 6 0 0 1-6-6V76a6 6 0 0 1 6-6z",
+      "detail": "M39 54l10 9-10 9"
+    }
+  },
+  "omarchy-agent": {
+    "desktop_ids": [
+      "omarchy-agent.desktop",
+      "omarchy-agent-codex.desktop"
+    ],
+    "glyph": {
+      "light": "#79e6ad",
+      "mid": "#3cc57f",
+      "back": "M38 34h52a8 8 0 0 1 8 8v6H30v-6a8 8 0 0 1 8-8z",
+      "front": "M30 52h68v32a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10zM80 41a6 6 0 1 0 12 0a6 6 0 1 0-12 0z",
+      "detail": "M43 64l9 7-9 7M59 80h14"
+    }
+  },
+  "omacalc": {
+    "desktop_ids": [
+      "omacalc.desktop"
+    ],
+    "glyph": {
+      "light": "#ffd27a",
+      "mid": "#f0a83a",
+      "back": "M46 26H94V96H46Z",
+      "front": "M34 32H86V102H34Z",
+      "detail": "M44 44h32v14H44z M46 72h4m16 0h4m-24 16h4m16 0h4"
+    }
+  },
+  "omawrite": {
+    "desktop_ids": [
+      "omawrite.desktop"
+    ],
+    "glyph": {
+      "light": "#86baff",
+      "mid": "#4b8ef5",
+      "back": "M48 26H98V90H48Z",
+      "front": "M30 36H82V102H30Z",
+      "detail": "M42 52h28M42 66h28M42 80h20"
+    }
+  },
+  "cliamp": {
+    "desktop_ids": [
+      "cliamp.desktop"
+    ],
+    "glyph": {
+      "light": "#ff97c6",
+      "mid": "#fa5d9f",
+      "back": "M30 64a34 34 0 1 0 68 0a34 34 0 1 0-68 0z",
+      "front": "M68 36h6v46h-6zM74 36q16 4 16 20q-5-9-16-9zM50 82a12 10 0 1 0 24 0a12 10 0 1 0-24 0z",
+      "detail": ""
+    }
+  },
+  "game-vibes": {
+    "desktop_ids": [
+      "Game Vibes.desktop"
+    ],
+    "glyph": {
+      "light": "#ffa184",
+      "mid": "#fb6f4a",
+      "back": "M38 42h52a18 18 0 0 1 18 18v12a16 16 0 0 1-16 16c-8 0-12-6-16-10H52c-4 4-8 10-16 10a16 16 0 0 1-16-16V60a18 18 0 0 1 18-18z",
+      "front": "M38 46h52a16 16 0 0 1 16 16v8a12 12 0 0 1-12 12c-6 0-10-4-14-8H48c-4 4-8 8-14 8a12 12 0 0 1-12-12v-8a16 16 0 0 1 16-16z",
+      "detail": "M42 56v14M35 63h14M79 59h1M88 67h1"
+    }
+  },
+  "sealwax": {
+    "desktop_ids": [
+      "io.github.pixdevsapps.Sealwax.desktop",
+      "sealwax.desktop"
+    ],
+    "glyph": {
+      "light": "#bba6ff",
+      "mid": "#8f6bff",
+      "back": "M42 30h44a4 4 0 0 1 4 4v24H38V34a4 4 0 0 1 4-4z",
+      "front": "M30 48a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z",
+      "detail": "M34 48l30 21 30-21"
+    }
+  },
+  "omacal": {
+    "desktop_ids": [
+      "omacal.desktop"
+    ],
+    "glyph": {
+      "light": "#ff9a9e",
+      "mid": "#ee5864",
+      "back": "M38 28H94V88H38Z",
+      "front": "M30 38H90V100H30Z",
+      "detail": "M30 56h60M46 32v14m28-14v14M44 70h5m12 0h5m12 0h1M44 84h5m12 0h5"
+    }
   }
 }

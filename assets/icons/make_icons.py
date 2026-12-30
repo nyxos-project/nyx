@@ -303,6 +303,15 @@ def styled(glyph, accent, theme, style):
             hi, lo = mix(accent, "#ffffff", .45), accent
         defs += _linear("ink", hi, lo, 1)
         body = _layers(glyph, hi, cut)
+    elif style in ("prism", "chamfer", "horizon", "blade") and not theme["light"]:
+        hi, lo = _tones(glyph, accent)
+        if family(glyph["light"]) == "graphite":
+            hi, lo = mix(hi, "#ffffff", .45), mix(lo, "#ffffff", .25)
+        else:
+            hi, lo = mix(hi, "#ffffff", .22), mix(lo, "#ffffff", .10)
+        defs += _linear("ink", hi, lo, 1)
+        body = (f'<path d="{escape(glyph["back"])}" fill="{hi}" fill-opacity=".45"/>'
+                f'<path d="{escape(glyph["front"])}" fill="url(#ink)"/>' + _detail(glyph, cut))
     else:
         hi, lo = (accent, mix(accent, "#000000", .2)) if style == "paper" and theme["light"] else _tones(glyph, accent)
         defs += _linear("ink", hi, lo, 1)
