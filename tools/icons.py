@@ -214,12 +214,29 @@ class Logos:
                 h, s, v = colorsys.rgb_to_hsv(*rgb)
                 if s > .25 and v > .3:
                     accents.append((s * v, h))
-        hue = sorted(accents)[len(accents) // 2][1] if accents else .62
-        def color(s, v):
-            return '#' + ''.join(f'{round(c * 255):02x}' for c in colorsys.hsv_to_rgb(hue, s, v))
         ok, png = image.save_to_bufferv('png', [], [])
         if not ok:
             raise ValueError('Could not rasterize logo')
+        if theme:
+            def _hex_hue(h):
+                h = h.lstrip('#')
+                r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+                return colorsys.rgb_to_hsv(r, g, b)[0]
+            swatches = {k: v for k, v in (theme.get('swatches') or {}).items()
+                        if k != 'graphite' and isinstance(v, str) and v.startswith('#') and len(v) == 7}
+            if accents and swatches:
+                hue = sorted(accents)[len(accents) // 2][1]
+                chosen = min(swatches.values(),
+                             key=lambda s: min(abs(hue - _hex_hue(s)), 1 - abs(hue - _hex_hue(s))))
+            else:
+                chosen = theme.get('accent') or '#22d3ee'
+            if style:
+                return renderer.styled_logo(png, chosen, theme, style)
+            light, mid = renderer.glyph_colors(chosen)
+            return renderer.render_logo(png, light, mid, tile)
+        hue = sorted(accents)[len(accents) // 2][1] if accents else .62
+        def color(s, v):
+            return '#' + ''.join(f'{round(c * 255):02x}' for c in colorsys.hsv_to_rgb(hue, s, v))
         if style:
             return renderer.styled_logo(png, color(.65, .78), theme, style)
         return renderer.render_logo(png, color(.38, .95), color(.65, .78), tile)
