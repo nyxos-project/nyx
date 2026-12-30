@@ -183,6 +183,15 @@ class Logos:
                 raw, real = str(path), str(path.resolve())
                 if not any(tok in raw or tok in real for tok in skip):
                     return path
+        for base in (Path('/usr/share/icons'), Path('/usr/local/share/icons'), DATA / 'icons'):
+            for size in ('512x512', '256x256', '128x128', '64x64', '48x48', 'scalable'):
+                for ext in ('.svg', '.png'):
+                    path = base / 'hicolor' / size / 'apps' / (name + ext)
+                    if not path.is_file():
+                        continue
+                    raw, real = str(path), str(path.resolve())
+                    if not any(tok in raw or tok in real for tok in skip):
+                        return path
         for root in [DATA, *[Path(p) for p in os.environ.get(
                 'XDG_DATA_DIRS', '/usr/local/share:/usr/share').split(':') if p]]:
             for suffix in ['', '.svg', '.png', '.xpm']:
