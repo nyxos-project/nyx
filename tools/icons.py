@@ -224,8 +224,12 @@ ICON_SETS = [('Umbra', 'umbra-icons', 'umbra', 'Umbra'), ('Vellum', 'vellum-icon
 # Looks with an app-icon style of their own (make_icons.STYLES), by config folder and
 # look, and by icon theme folder. Other looks keep the Nyx tile.
 STYLES = {('umbra', 'tinted'): 'tinted', ('umbra', 'frame'): 'frame', ('umbra', 'colour'): 'colour',
+          ('umbra', 'prism'): 'prism', ('umbra', 'chamfer'): 'chamfer', ('umbra', 'horizon'): 'horizon',
+          ('umbra', 'blade'): 'blade', ('umbra', 'cyber'): 'cyber',
           ('vellum', 'paper'): 'paper', ('vellum', 'mono'): 'mono'}
 STYLE_THEMES = {'Umbra-Tinted': 'tinted', 'Umbra-Frame': 'frame', 'Umbra-Colour': 'colour',
+                'Umbra-Prism': 'prism', 'Umbra-Chamfer': 'chamfer', 'Umbra-Horizon': 'horizon',
+                'Umbra-Blade': 'blade', 'Umbra-Cyber': 'cyber',
                 'Vellum': 'paper', 'Vellum-Mono': 'mono'}
 
 

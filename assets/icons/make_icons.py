@@ -127,8 +127,15 @@ def render_logo(png, light="#a7b1c7", mid="#8590a8", tile=None):
 # style; `nyx icons` draws in the style of the look in use, else on the Nyx tile above.
 # A style takes the glyph, its accent and the theme's bg, text and light.
 
-STYLES = ("tinted", "frame", "colour", "paper", "mono")
+STYLES = ("tinted", "frame", "colour", "paper", "mono", "prism", "chamfer", "horizon", "blade", "cyber")
 SQUIRCLE = 'x="8" y="8" width="112" height="112" rx="28"'
+
+
+def _theme_pair(theme, accent):
+    c1 = theme.get("accent") or accent
+    sw = theme.get("swatches") or {}
+    c2 = sw.get("pink") or sw.get("violet") or mix(c1, "#f472b6", 0.5)
+    return c1, c2
 
 
 def _tones(glyph, accent):
@@ -212,6 +219,65 @@ def _base(style, accent, theme, tones=None):
         body = (f'<rect {SQUIRCLE} fill="url(#tile)"/><rect x="8.5" y="8.5" width="111" height="111" rx="27.5" '
                 f'fill="none" stroke="{text}" stroke-opacity=".12"/>')
         return defs, body, tile["cut"]
+    if style == "prism":
+        c1, c2 = _theme_pair(theme, accent)
+        t_top = "#ffffff" if light else mix(bg, text, .14)
+        t_bot = "#e2e6ee" if light else mix(bg, "#000000", .25)
+        defs = (_linear("tile", t_top, t_bot, 1)
+                + _linear("rm", c1, c2, 1, .72, .65)
+                + f'<radialGradient id="g1" cx=".15" cy=".12" r=".75"><stop stop-color="{c1}" stop-opacity=".22"/>'
+                  f'<stop offset="1" stop-color="{c1}" stop-opacity="0"/></radialGradient>'
+                + f'<radialGradient id="g2" cx=".88" cy=".88" r=".75"><stop stop-color="{c2}" stop-opacity=".18"/>'
+                  f'<stop offset="1" stop-color="{c2}" stop-opacity="0"/></radialGradient>')
+        body = ('<rect x="7" y="7" width="114" height="114" rx="18" fill="url(#tile)"/>'
+                '<rect x="7" y="7" width="114" height="114" rx="18" fill="url(#g1)"/>'
+                '<rect x="7" y="7" width="114" height="114" rx="18" fill="url(#g2)"/>'
+                '<rect x="7.5" y="7.5" width="113" height="113" rx="17.5" fill="none" stroke="url(#rm)" stroke-width="2"/>')
+        return defs, body, "#eff1f5" if light else mix(bg, "#000000", .12)
+    if style == "chamfer":
+        c1, c2 = _theme_pair(theme, accent)
+        t_top = "#f8f9fc" if light else mix(bg, text, .13)
+        t_bot = "#dde2ec" if light else mix(bg, "#000000", .28)
+        ch = "M24,7 H112 A9,9 0 0 1 121,16 V104 L104,121 H16 A9,9 0 0 1 7,112 V24 Z"
+        defs = _linear("tile", t_top, t_bot, 0)
+        body = (f'<path d="{ch}" fill="url(#tile)" stroke="{mix(bg, c1, .42)}" stroke-width="1.8"/>'
+                f'<line x1="103" y1="119" x2="119" y2="103" stroke="{c2}" stroke-width="3.5" stroke-linecap="round"/>'
+                f'<line x1="9" y1="25" x2="25" y2="9" stroke="{c1}" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".8"/>')
+        return defs, body, "#eff1f5" if light else mix(bg, "#000000", .12)
+    if style == "horizon":
+        c1, c2 = _theme_pair(theme, accent)
+        t_top = "#ffffff" if light else mix(bg, text, .10)
+        t_bot = "#d8dee9" if light else mix(bg, "#000000", .35)
+        defs = (_linear("tile", t_top, t_bot, 0)
+                + f'<radialGradient id="top" cx=".5" cy="0" r=".72"><stop stop-color="{c1}" stop-opacity=".30"/>'
+                  f'<stop offset="1" stop-color="{c1}" stop-opacity="0"/></radialGradient>'
+                + f'<radialGradient id="bot" cx=".85" cy="1" r=".65"><stop stop-color="{c2}" stop-opacity=".22"/>'
+                  f'<stop offset="1" stop-color="{c2}" stop-opacity="0"/></radialGradient>')
+        body = ('<rect x="7" y="7" width="114" height="114" rx="16" fill="url(#tile)"/>'
+                '<rect x="7" y="7" width="114" height="114" rx="16" fill="url(#top)"/>'
+                '<rect x="7" y="7" width="114" height="114" rx="16" fill="url(#bot)"/>'
+                '<rect x="8" y="8" width="112" height="112" rx="15" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1"/>')
+        return defs, body, "#eff1f5" if light else mix(bg, "#000000", .12)
+    if style == "blade":
+        c1, c2 = _theme_pair(theme, accent)
+        t_top = "#f4f6fa" if light else mix(bg, text, .11)
+        t_bot = "#d6dce6" if light else mix(bg, "#000000", .30)
+        border = "#c3cad6" if light else mix(bg, text, .18)
+        defs = (_linear("tile", t_top, t_bot, 0)
+                + f'<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop stop-color="{c1}"/>'
+                  f'<stop offset="1" stop-color="{c2}"/></linearGradient>')
+        body = (f'<rect x="7" y="7" width="114" height="114" rx="14" fill="url(#tile)" stroke="{border}" stroke-width="1.5"/>'
+                '<rect x="26" y="13" width="76" height="4" rx="2" fill="url(#bar)" fill-opacity=".88"/>')
+        return defs, body, "#eff1f5" if light else mix(bg, "#000000", .12)
+    if style == "cyber":
+        j_top = mix(accent, "#ffffff", .72) if light else mix(bg, accent, .34)
+        j_bot = mix(accent, "#ffffff", .86) if light else mix(bg, accent, .14)
+        j_rim = mix(accent, "#000000", .10) if light else mix(accent, "#ffffff", .25)
+        sheen = ".32" if light else ".08"
+        defs = _linear("tile", j_top, j_bot, 0)
+        body = (f'<rect x="7" y="7" width="114" height="114" rx="24" fill="url(#tile)" stroke="{j_rim}" stroke-opacity=".45" stroke-width="1.8"/>'
+                f'<path d="M31 8.5h66a22 22 0 0 1 22 22v10C96 28 32 28 9 40.5v-10a22 22 0 0 1 22-22z" fill="#ffffff" fill-opacity="{sheen}"/>')
+        return defs, body, "#ffffff" if light else mix(bg, accent, .20)
     raise ValueError(f"unknown style {style}")
 
 
@@ -230,6 +296,13 @@ def styled(glyph, accent, theme, style):
         back = (f'<path d="{escape(glyph["back"])}" fill="{ink}" fill-opacity=".2"/>' if glyph.get("detail") else
                 f'<path d="{escape(glyph["back"])}" fill="{accent}" fill-opacity=".8"/>')
         body = back + f'<path d="{escape(glyph["front"])}" fill="url(#ink)"/>' + _detail(glyph, accent, 5.5)
+    elif style == "cyber":
+        if theme["light"]:
+            hi, lo = mix(accent, "#000000", .35), mix(accent, "#000000", .12)
+        else:
+            hi, lo = mix(accent, "#ffffff", .45), accent
+        defs += _linear("ink", hi, lo, 1)
+        body = _layers(glyph, hi, cut)
     else:
         hi, lo = (accent, mix(accent, "#000000", .2)) if style == "paper" and theme["light"] else _tones(glyph, accent)
         defs += _linear("ink", hi, lo, 1)
