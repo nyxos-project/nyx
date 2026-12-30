@@ -156,8 +156,13 @@ class Logos:
         except (ImportError, ValueError) as error:
             raise ValueError('Icon lookup requires python-gobject and gtk3.') from error
         self.themes = []
-        for theme_name in ('hicolor', 'Adwaita'):
+        for search_path, theme_name in (
+            (['/usr/share/icons', '/usr/local/share/icons'], 'hicolor'),
+            ([str(DATA / 'icons')], 'hicolor'),
+            (['/usr/share/icons'], 'Adwaita'),
+        ):
             theme = Gtk.IconTheme.new()
+            theme.set_search_path(search_path)
             theme.set_custom_theme(theme_name)
             self.themes.append(theme)
         self.pixbuf = GdkPixbuf.Pixbuf
@@ -168,12 +173,15 @@ class Logos:
         if name.startswith('/'):
             path = Path(name)
             return path if path.is_file() else None
+        skip = ('omarchy/current/icons', 'Umbra', 'Vellum', 'Cyber-Glitch', 'nyx-third-party-')
         for theme in self.themes:
             info = theme.lookup_icon(name, 128, 0)
             if info and info.get_filename():
                 path = Path(info.get_filename())
-                s = str(path)
-                if path.is_file() and not any(tok in s for tok in ('Umbra', 'Vellum', 'Cyber-Glitch', 'nyx-third-party-')):
+                if not path.is_file():
+                    continue
+                raw, real = str(path), str(path.resolve())
+                if not any(tok in raw or tok in real for tok in skip):
                     return path
         for root in [DATA, *[Path(p) for p in os.environ.get(
                 'XDG_DATA_DIRS', '/usr/local/share:/usr/share').split(':') if p]]:
