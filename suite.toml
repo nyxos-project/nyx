@@ -221,7 +221,7 @@ artifacts = []
 [[repositories]]
 id = "theater"
 name = "nyx-theater"
-url = "https://github.com/design-nexus/nyx-theater.git"
+url = "https://github.com/design-nexus/theater.git"
 revision = "f3cd5db6954a6a76c8630834091561ffa9f77f0d"
 status = "published"
 artifacts = []

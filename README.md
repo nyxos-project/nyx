@@ -18,7 +18,7 @@ changes with it, fits a half-screen tile, and works from the keyboard.
 | [Notepad](https://github.com/design-nexus/nyx-notepad) | A plain-text notepad with tabs |
 | [Music](https://github.com/design-nexus/nyx-music) | A music player for your library, radio and podcasts |
 | [Media Player](https://github.com/design-nexus/nyx-media-player) | A video player for movies and TV shows |
-| [Theater](https://github.com/design-nexus/nyx-theater) | Your Plex and Jellyfin movies and shows together |
+| [Theater](https://github.com/design-nexus/theater) | Your Plex and Jellyfin movies and shows together |
 | [Chat](https://github.com/design-nexus/nyx-chat) | A chat client for local models (Nyx AI Core) and Ollama |
 | [Fonts](https://github.com/design-nexus/nyx-fonts) | A font manager for Google Fonts and Nerd Fonts |
 | [Archive](https://github.com/design-nexus/nyx-archive) | An archive manager, built on 7-Zip |
